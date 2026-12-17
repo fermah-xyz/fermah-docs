@@ -1,8 +1,8 @@
-import Image from 'next/image'
 import { Footer, Layout, Navbar } from 'nextra-theme-docs'
 import { getPageMap } from 'nextra/page-map'
 import { ProductProvider } from '../_components/product-provider'
 import { AiChat } from '../_components/ai-chat'
+import { NavbarLogo } from '../_components/navbar-logo'
 
 export default async function DocsLayout({
   children
@@ -20,12 +20,7 @@ export default async function DocsLayout({
         sidebar={{ defaultMenuCollapseLevel: 2 }}
         navbar={
           <Navbar
-            logo={
-              <span className="flex items-center gap-2">
-                <Image src="/images/fermah-froben-logo.svg" alt="Fermah Froben" width={180} height={19} />
-                <span className="text-sm font-normal text-gray-500 dark:text-gray-400">Docs</span>
-              </span>
-            }
+            logo={<NavbarLogo />}
             projectLink="https://github.com/fermah-xyz"
           />
         }
