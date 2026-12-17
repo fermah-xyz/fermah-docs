@@ -26,6 +26,7 @@ This is a multi-product documentation site built with [Nextra 4](https://nextra.
 | Product | Status | Path |
 |---------|--------|------|
 | **Fermah Froben** | Live | `/network/` |
+| **Fermah Pay** | Live | `/fermah-pay/` |
 | **Flashcast Social** | Coming soon | `/flashcast/` |
 | **Marina** | Coming soon | `/marina/` |
 
@@ -93,14 +94,17 @@ fermah-docs/
 │       ├── layout.tsx          # Nextra theme layout
 │       └── page.tsx            # MDX page renderer
 ├── content/
-│   └── network/                # Fermah Froben docs
-│       ├── _meta.ts            # Sidebar configuration
-│       ├── index.mdx           # Product overview
-│       ├── introduction/       # Intro section
-│       ├── network/            # Architecture
-│       ├── testnet/            # Testnet guides
-│       ├── mainnet/            # Mainnet guides
-│       └── resources/          # Support & GPG
+│   ├── _meta.tsx               # Product navigation
+│   ├── network/                # Fermah Froben docs
+│   │   ├── _meta.tsx           # Sidebar configuration
+│   │   ├── index.mdx           # Product overview
+│   │   ├── introduction/       # Intro section
+│   │   ├── network/            # Architecture
+│   │   ├── mainnet/            # Mainnet guides
+│   │   └── resources/          # Support & GPG
+│   └── fermah-pay/             # Fermah Pay docs
+│       ├── _meta.tsx           # Sidebar configuration
+│       └── index.mdx           # Product overview
 ├── public/                     # Static assets (logo, favicon, images)
 ├── .github/workflows/          # CI/CD pipelines
 ├── next.config.mjs             # Nextra + static export config
@@ -111,10 +115,14 @@ fermah-docs/
 
 ## Adding a New Product
 
-1. **Create content** — Add a new directory under `content/{product-slug}/` with `_meta.ts` and MDX files
-2. **Add accent color** — Add a `[data-product="{slug}"]` rule in `app/global.css`
-3. **Update landing page** — Add the product to the `productGroups` array in `app/page.tsx`
-4. **Register slug** — Add the slug to `productSlugs` in `app/_components/product-provider.tsx`
+1. Add `content/{product-slug}/index.mdx` for the overview at `/{product-slug}`.
+   Add the remaining pages and a `_meta.tsx` file to order the sidebar.
+2. Register the product in `content/_meta.tsx` to add its title and icon to the docs navigation.
+3. Add the product and its documentation link to `productGroups` in `app/page.tsx`.
+4. Register the slug in `productSlugs` in `app/_components/product-provider.tsx`
+   and set its accent color with a `[data-product="{slug}"]` rule in `app/global.css`.
+5. Run `bun run build` and `bun run preview`. Check the landing page link, the
+   overview route, and the product's sidebar in the static build.
 
 ---
 
